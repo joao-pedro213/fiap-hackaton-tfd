@@ -1,0 +1,2 @@
+rootProject.name = 'fiap-hackaton-tfd'
+include 'servico-solicitacao'
