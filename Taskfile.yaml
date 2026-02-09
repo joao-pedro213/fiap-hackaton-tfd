@@ -1,0 +1,23 @@
+version: 3
+
+vars:
+  ENV_FILE_DEV: "dev.env"
+
+tasks:
+  up:
+    desc: "Starts all defined Docker containers"
+    cmds:
+      - "docker compose --env-file {{.ENV_FILE_DEV}} up --force-recreate --remove-orphans --detach"
+      - "./init-kafka.sh"
+
+  build:
+    cmds:
+      - "docker compose --env-file {{.ENV_FILE_DEV}} build --no-cache servico-solicitacao"
+
+  test:
+    cmds:
+      - "./gradlew :servico-solicitacao:test"
+
+  coverage:
+    cmds:
+      - "./gradlew :servico-solicitacao:test :servico-solicitacao:jacocoTestReport"

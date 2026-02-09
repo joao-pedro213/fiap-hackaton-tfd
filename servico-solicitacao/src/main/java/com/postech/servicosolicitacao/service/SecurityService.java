@@ -26,6 +26,14 @@ public class SecurityService {
                 .isEmpty();
     }
 
+    public String getTokenSub() {
+        return getJwtTokenFromSecurityContext().getSubject();
+    }
+
+    public String getPreferredUsername() {
+        return getJwtTokenFromSecurityContext().getClaimAsString("preferred_username");
+    }
+
     private static List<String> getRolesFromJwtToken(Jwt jwt) {
         return (List<String>) getJwtTokenFromSecurityContext()
                 .getClaimAsMap("realm_access")

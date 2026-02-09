@@ -1,0 +1,9 @@
+{
+  "cpf": "123.456.789-00",
+  "rg": "MG-12.345.678",
+  "nome": "Maria Silva",
+  "dataNascimento": "1990-05-15",
+  "telefone": "(11) 99999-8888",
+  "email": "maria@email.com",
+  "municipioResidencia": "3106200"
+}

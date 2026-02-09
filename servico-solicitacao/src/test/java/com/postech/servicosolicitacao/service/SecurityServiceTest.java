@@ -12,6 +12,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
@@ -97,6 +98,28 @@ class SecurityServiceTest {
         boolean result = this.securityService.isOperador();
 
         assertFalse(result);
+    }
+
+    @Test
+    void getTokenSub_shouldReturnSubjectFromJwt() {
+        Jwt jwt = createJwtWithSubjectAndRoles("user-sub-esperado", List.of("CIDADAO"));
+        JwtAuthenticationToken authentication = new JwtAuthenticationToken(jwt);
+        when(this.securityContext.getAuthentication()).thenReturn(authentication);
+
+        String sub = this.securityService.getTokenSub();
+
+        assertThat(sub).isEqualTo("user-sub-esperado");
+    }
+
+    private static Jwt createJwtWithSubjectAndRoles(String subject, List<String> roles) {
+        Map<String, Object> realmAccess = Map.of("roles", roles);
+        return Jwt.withTokenValue("token-value")
+                .header("alg", "RS256")
+                .subject(subject)
+                .issuedAt(Instant.now())
+                .expiresAt(Instant.now().plusSeconds(3600))
+                .claim("realm_access", realmAccess)
+                .build();
     }
 
     private static Jwt createJwtWithRoles(List<String> roles) {

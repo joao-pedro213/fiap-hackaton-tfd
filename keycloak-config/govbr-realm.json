@@ -1,0 +1,124 @@
+{
+  "realm": "govbr",
+  "enabled": true,
+  "displayName": "Gov.br",
+  "displayNameHtml": "<b>Gov.br</b>",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "CIDADAO",
+        "description": "Papel de cidadão"
+      },
+      {
+        "name": "OPERADOR",
+        "description": "Papel de operador"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+      "name": "spring-app",
+      "enabled": true,
+      "publicClient": true,
+      "secret": "",
+      "redirectUris": ["http://localhost:8081/*"],
+      "webOrigins": ["*"],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+
+  "users": [
+    {
+      "username": "123.456.789-00",
+      "enabled": true,
+      "email": "cidadao1@example.com",
+      "firstName": "João",
+      "lastName": "Teste",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CIDADAO"]
+    },
+    {
+      "username": "987.654.321-00",
+      "enabled": true,
+      "email": "cidadao2@example.com",
+      "firstName": "Alice",
+      "lastName": "Teste",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CIDADAO"]
+    },
+    {
+      "username": "111.111.111-00",
+      "enabled": true,
+      "email": "operador@example.com",
+      "firstName": "Maria",
+      "lastName": "Teste",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["OPERADOR"]
+    }
+  ],
+  "defaultRoles": ["CIDADAO"],
+  "requiredCredentials": ["password"],
+  "passwordPolicy": "hashIterations(27500)",
+  "internationalizationEnabled": false,
+  "registrationAllowed": false,
+  "registrationEmailAsUsername": false,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 30
+}

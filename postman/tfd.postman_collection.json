@@ -1,0 +1,736 @@
+{
+	"info": {
+		"_postman_id": "9baddc5a-9614-4579-be36-f433996057ff",
+		"name": "FIAP Hackaton TFD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11433311"
+	},
+	"item": [
+		{
+			"name": "Criar Paciente",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"cpf\": \"123.456.789-00\",\n    \"rg\": \"123.321\",\n    \"nome\": \"John Doe\",\n    \"dataNascimento\": \"2000-07-14\",\n    \"telefone\": \"(31) 11111-1111\",\n    \"email\": \"johndoe@mail.com\",\n    \"municipioResidencia\": \"3171204\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{app-host}}/api/v1/paciente",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"paciente"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Criar Solicitação",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"pacienteId\": \"a8e5ebad-e88e-4cac-8269-7e57a803bbfc\",\n    \"justificativa\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum mollis nulla nec metus pellentesque molestie. Vivamus convallis pharetra hendrerit. Morbi urna arcu, accumsan vel arcu eu, tincidunt eleifend purus. Integer aliquet viverra nisi, vel convallis urna vulputate vitae. Ut id est lectus. Nullam eu nulla luctus, facilisis est in, pulvinar sapien. Etiam ac ante eget justo vehicula accumsan sed et quam. Suspendisse blandit, est at placerat mollis, turpis lectus pulvinar felis, nec tincidunt augue purus id sem. Proin consectetur quis enim nec lacinia. Etiam facilisis sem dolor. Vestibulum blandit vitae erat eget pellentesque. Morbi vehicula eu libero in vehicula. Mauris imperdiet nibh blandit nisl fringilla eleifend. Interdum et malesuada fames ac ante ipsum primis in faucibus. Praesent sagittis risus mi, nec tincidunt sem maximus et. Vestibulum pharetra lorem lobortis nibh vulputate egestas.\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{app-host}}/api/v1/solicitacao",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"solicitacao"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar Solicitação Por Id",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{app-host}}/api/v1/solicitacao/0fda5cd7-c6d0-4394-a9c5-3638963892d1",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"solicitacao",
+						"0fda5cd7-c6d0-4394-a9c5-3638963892d1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar Histórico da Solicitação Por Id",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{app-host}}/api/v1/solicitacao/0fda5cd7-c6d0-4394-a9c5-3638963892d1/historico",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"solicitacao",
+						"0fda5cd7-c6d0-4394-a9c5-3638963892d1",
+						"historico"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar Todas Solicitações",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{app-host}}/api/v1/solicitacao",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"solicitacao"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar Todas Solicitações Usuário Logado",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{app-host}}/api/v1/solicitacao/minhas",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"solicitacao",
+						"minhas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Atualizar Status Solicitacao",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "clientId",
+							"value": "dfa7406e-e21e-40bd-9d1d-f6598694676d",
+							"type": "string"
+						},
+						{
+							"key": "accessTokenUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/token",
+							"type": "string"
+						},
+						{
+							"key": "authUrl",
+							"value": "{{keycloak-host}}/realms/govbr/protocol/openid-connect/auth",
+							"type": "string"
+						},
+						{
+							"key": "redirect_uri",
+							"value": "{{app-host}}/login/callback",
+							"type": "string"
+						},
+						{
+							"key": "scope",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Bearer",
+							"type": "string"
+						},
+						{
+							"key": "client_authentication",
+							"value": "body",
+							"type": "string"
+						},
+						{
+							"key": "code_verifier",
+							"value": "RNo9vqDFJcFxjHquPpbZFF10TJc5UbGXolvrfrUypPk",
+							"type": "string"
+						},
+						{
+							"key": "authRequestParams",
+							"value": [],
+							"type": "any"
+						},
+						{
+							"key": "grant_type",
+							"value": "authorization_code_with_pkce",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "refreshTokenUrl",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenName",
+							"value": "postman-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"novoStatus\": \"INDEFERIDA\",\n    \"observacao\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus semper magna, vel gravida lectus vestibulum tempor. Vivamus nibh elit, feugiat at rutrum vitae, euismod eget felis. Nam aliquam, dolor id tempus ultricies, tortor felis iaculis libero, sit amet consequat dolor elit ut tortor. Vivamus turpis tellus, convallis non nisl quis, venenatis ullamcorper diam. Aliquam sed maximus turpis, nec pretium ligula. Mauris porttitor elit odio, ut ornare lacus vulputate quis. Duis pharetra tortor turpis, ultricies pharetra sem sodales sagittis. Curabitur semper venenatis faucibus. Vestibulum augue nisi, accumsan vitae tempus eget, volutpat facilisis nibh. Nam ut iaculis neque.\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{app-host}}/api/v1/solicitacao/0fda5cd7-c6d0-4394-a9c5-3638963892d1/status",
+					"host": [
+						"{{app-host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"solicitacao",
+						"0fda5cd7-c6d0-4394-a9c5-3638963892d1",
+						"status"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

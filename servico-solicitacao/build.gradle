@@ -1,22 +1,33 @@
 dependencies {
-    // Web
-    implementation(libs.spring.boot.actuator)
+    // Web Dependencies
     implementation(libs.spring.boot.web)
-    // Security
+    // Observability Dependencies
+    implementation(libs.spring.boot.actuator)
+    // Secutiry Dependencies
     implementation(libs.spring.boot.security)
     implementation(libs.spring.boot.oauth2.resource.server)
-    // Data
+    // Broker Dependencies
+    implementation(libs.spring.boot.kafka)
+    // Database Dependencies
+    runtimeOnly(libs.postgresql)
+    implementation(libs.spring.boot.data.jpa)
+    implementation(libs.spring.boot.flyway)
+    implementation(libs.flyway.core)
+    implementation(libs.flyway.postgresql)
+    // Mail Dependencies
+    implementation(libs.spring.boot.mail)
+    // Auxiliary Dependencies
+    implementation(libs.spring.boot.validation)
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
     implementation(libs.mapstruct)
     annotationProcessor(libs.mapstruct.processor)
-    implementation(libs.spring.boot.validation)
-    implementation(libs.spring.boot.data.mongodb)
-    // Test
+    // Test Dependencies
+    testImplementation(libs.spring.boot.test)
+    testImplementation(libs.spring.boot.webmvc.test)
+    testImplementation(libs.spring.boot.jpa.test)
+    testImplementation(libs.spring.security.test)
+    testRuntimeOnly(libs.h2)
     testRuntimeOnly(libs.junit.platform.launcher)
     testImplementation(libs.junit.jupiter.params)
-    testImplementation(libs.spring.boot.test)
-    testImplementation(libs.spring.security.test)
-//    testImplementation(libs.test.containers.junit)
-//    testImplementation(libs.test.containers.mongodb)
 }
